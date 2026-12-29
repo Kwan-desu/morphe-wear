@@ -1,11 +1,15 @@
-name: Build Wear OS APK
+name: Build and Release Wear OS APK
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,8 +30,36 @@ jobs:
           chmod +x ./gradlew
           ./gradlew testDebugUnitTest assembleDebug --no-daemon
 
-      - name: Upload Wear OS APK
+      - name: Prepare release APK name
+        id: apk
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            APK_NAME="morphe-wear-${TAG}-debug.apk"
+          else
+            APK_NAME="morphe-wear-debug.apk"
+          fi
+          cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/${APK_NAME}"
+          echo "name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "path=app/build/outputs/apk/debug/${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Wear OS APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: morphe-wear-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Create GitHub Release with APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.apk.outputs.path }}" \
+            --title "Morphe Wear ${GITHUB_REF_NAME}" \
+            --notes "Standalone Wear OS release of Morphe Wear (\`app.morphe.wear\`).
+
+          ### Install on your Wear OS watch
+          \`\`\`bash
+          adb connect <WATCH_IP>:<PORT>
+          adb install ${{ steps.apk.outputs.name }}
+          \`\`\`"
