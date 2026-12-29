@@ -1,0 +1,3 @@
+-keep class app.morphe.wear.installer.InstallResultReceiver { *; }
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt

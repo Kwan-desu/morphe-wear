@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_app_name">Morphe Wear</string>
+    <string name="wear_standalone_badge">Standalone</string>
+    <string name="wear_patches_version">Patches v%1$s</string>
+    <string name="wear_patches_unloaded">Tap refresh to check patches</string>
+    <string name="wear_section_local_apks">Local APKs</string>
+    <string name="wear_section_apps">Watch apps</string>
+    <string name="wear_check_updates">Check updates</string>
+    <string name="wear_checking_updates">Checking…</string>
+    <string name="wear_empty_apks">Push .apk files to Download or app apks folder to install directly on your watch.</string>
+    <string name="wear_empty_apps">No matching apps found on this watch yet.</string>
+    <string name="wear_install_tap">Tap to install</string>
+    <string name="wear_installing">Installing…</string>
+    <string name="wear_installed">Installed</string>
+    <string name="wear_update_available">Update available</string>
+    <string name="wear_up_to_date">Up to date</string>
+    <string name="wear_not_installed">Not installed</string>
+    <string name="wear_patch_count">%1$d patches</string>
+    <string name="wear_version_transition">v%1$s → v%2$s</string>
+    <string name="wear_sync_error">Network error: %1$s</string>
+</resources>
